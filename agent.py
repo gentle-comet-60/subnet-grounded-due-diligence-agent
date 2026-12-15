@@ -54,7 +54,8 @@ def risk_flags(data: dict) -> list[str]:
 
 
 def memo(data: dict) -> str:
-    if not data.get("symbol"):
+    symbol = data.get("symbol")
+    if not symbol or (isinstance(symbol, str) and not symbol.strip()):
         raise ValueError("payload needs a symbol")
     lines = [
         f"# Token due-diligence memo: {_fmt(data.get('symbol'))}",

@@ -60,8 +60,20 @@ provider; this repo ships no key and makes no call without one.
 ```sh
 python3 agent.py fixtures/sample.json            # offline, mock summary, labelled
 python3 agent.py fixtures/sample.json --subnet   # subnet inference + grounding guard
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v   # 25 tests, fully offline
 ```
+
+## Tests
+
+25 tests, no network and no API key needed. They cover the memo and
+every risk-flag boundary, the grounding guard (equivalent number
+formats accepted, invented percentages and negative figures rejected,
+number-free summaries accepted), the disclosed mock fallback (healthy
+and sparse payloads, missing key, network failure, malformed subnet
+response), the subnet request shape with a fake opener (auth header,
+model, grounding instruction, base-URL and environment fallback,
+empty responses), and the CLI paths for offline, `--subnet` fallback
+and bad payloads.
 
 ## Limits
 
